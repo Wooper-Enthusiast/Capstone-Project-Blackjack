@@ -10,5 +10,7 @@ def main():
         elif user_input == "no":
             print("Thank you for playing! Goodbye.")
             user_input = "exit"  # Exit the loop
+        else:
+            print("Invalid input, please try again.")
 
 main()
