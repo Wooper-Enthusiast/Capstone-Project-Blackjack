@@ -1,4 +1,4 @@
-Main Menu
+'''Main Menu
   Would you Like to play? (yes/no)
     yes: 
       expected output: game start 
@@ -16,5 +16,5 @@ Main Menu
 
 
 
-Hit_Card
+Hit_Card'''
   
