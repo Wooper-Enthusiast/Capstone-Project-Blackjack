@@ -1,14 +1,62 @@
+import random;
+
+def draw_card(deck, cards, state):# drawing function
+    random = random.randint(0, 12) #create a random object
+    if state == "initial": #if this is the inital draw, draw 2 cards for the player
+        for i in range(2):
+            card = deck.keys()[random] #get a random card from the deck
+            while deck[card] == 0:
+                card = deck.keys()[random] #if the card is not available, get another random card
+            cards[f"Player Card {i+1}"] = card # adds player card to the cards dictionary
+            deck[card] -= 1 #decrease the count of card
+
+            dealer_card = deck.keys()[random] #get a random card for the dealer
+            while deck[dealer_card] == 0:
+                dealer_card = deck.keys()[random]
+            cards[f"Dealer Card"] = dealer_card # adds dealer card to the cards dictionary
+            deck[dealer_card] -= 1 #decrease the count of card
+
+        print(f"Player's cards: {cards['Player Card 1']}, {cards['Player Card 2']}")
+        print(f"Dealer's card: {cards['Dealer Card']}")
+
+    elif state == "hit": #if the player chooses to hit
+        card = deck.keys()[random] #get a random card from the deck
+        while deck[card] == 0:
+            card = deck.keys()[random]
+        cards[f"Player Card {len(cards)//2 + 1}"] = card # adds extra player card to the cards dictionary
+        deck[card] -= 1 #decrease count
+
+        print(f"Updated Player's cards: {', '.join(cards.values())}")
+        print(f"Dealer's card: {cards['Dealer Card']}")
+
+    else:
+        print("Invalid state.")
+
+
+
+
 def main():
     print("Welcome to Blackjack!")
+    deck = {'2': 4, '3': 4, '4': 4, '5': 4, '6': 4, '7': 4, '8': 4, '9': 4, '10': 4, 'J': 4, 'Q': 4, 'K': 4, 'A': 4} #deck in code
+
     user_input = "playing"
     while user_input == "playing": #user playing game
         user_input = input("Do you want to start a new game? (yes/no): ").lower()
         if user_input == "yes":
             # Start a new game
             print("Starting a new game...")
-            # Add game logic here
+
+            cards = {} # Empty dictionary, will hold cards for player and dealer
+            game_deck = deck.copy()  # Reset the deck for a new 
+            
+            draw_card(game_deck, cards, "initial")  # Call the draw_card function to start the game
+
+            
         elif user_input == "no":
             print("Thank you for playing! Goodbye.")
-            user_input = "exit"  # Exit the loop
+            user_input = "exit"  # Exit the 
+
+        else:
+            print("Invalid input. Please enter 'yes' or 'no'.")
 
 main()
