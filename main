@@ -1,18 +1,21 @@
 import random;
 
 def draw_card(deck, cards, state):# drawing function
-    random = random.randint(0, 12) #create a random object
+    random_num = random.randint(0, 12) #create a random object
     if state == "initial": #if this is the inital draw, draw 2 cards for the player
         for i in range(2):
-            card = deck.keys()[random] #get a random card from the deck
+            card = list(deck.keys())[random_num] #get a random card from the deck
             while deck[card] == 0:
-                card = deck.keys()[random] #if the card is not available, get another random card
+                random_num = random.randint(0, 12) #create a new random number
+                card = list(deck.keys())[random_num] 
             cards[f"Player Card {i+1}"] = card # adds player card to the cards dictionary
             deck[card] -= 1 #decrease the count of card
 
-            dealer_card = deck.keys()[random] #get a random card for the dealer
+            random_num = random.randint(0, 12) # new random
+            dealer_card = list(deck.keys())[random_num] #get a random card for the dealer
             while deck[dealer_card] == 0:
-                dealer_card = deck.keys()[random]
+                random_num = random.randint(0, 12) #new random
+                dealer_card = list(deck.keys())[random_num]
             cards[f"Dealer Card"] = dealer_card # adds dealer card to the cards dictionary
             deck[dealer_card] -= 1 #decrease the count of card
 
@@ -20,9 +23,11 @@ def draw_card(deck, cards, state):# drawing function
         print(f"Dealer's card: {cards['Dealer Card']}")
 
     elif state == "hit": #if the player chooses to hit
-        card = deck.keys()[random] #get a random card from the deck
+        random_num = random.randint(0, 12)
+        card = list(deck.keys())[random_num] #get a random card from the deck
         while deck[card] == 0:
-            card = deck.keys()[random]
+            random_num = random.randint(0, 12)
+            card = list(deck.keys())[random_num]
         cards[f"Player Card {len(cards)//2 + 1}"] = card # adds extra player card to the cards dictionary
         deck[card] -= 1 #decrease count
 
