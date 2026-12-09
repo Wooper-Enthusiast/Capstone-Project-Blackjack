@@ -1,12 +1,96 @@
+import random
+
+
+
+def reset_game(deck, player_hand): #resets lists for each game (will include the dealer later, also
+    #I don't know fully what you mean for the other dictionary so feel free to add that here if needed)
+    for i in range(2, 12): #resets card deck
+        if i == 10:
+            for j in range(16):
+                deck.append(i)
+        else:
+            for j in range(4):
+                deck.append(i)
+
+    player_hand = [] #resets player hand
+
+
+
+
+
+
+
+
+def hit_card(deck, player_hand, ace_eleven): # The function for drawing a new card, while some functions check score, total score eveluation is not included here
+    ace_swap = False
+    i = 0
+    draw = random.randint(0, (len(deck) - 1)) #picks a random index to pick an unavailable card
+    del deck[draw]
+    card = deck[draw] 
+    if card == 11: #adjusts 11 valued ace count
+        ace_eleven += 1
+    player_hand.append(card)
+    score = sum(player_hand)
+
+    if score > 21 and ace_eleven > 0: #makes an 11 valued ace 1 if the score is over 21
+        while ace_swap != True: #checks list until it finds an ace to convert
+            if player_hand[i] == 11:
+                player_hand[i] = 1
+                ace_eleven -= 1
+                ace_swap = True
+            else:
+                i += 1
+        print(f"You draw an {card}, increasing your score to {score}; however, your Ace has been lowered and your score is now{score - 10}")
+    else: #if the 11 doesn't matter (for now)
+        print(f"you draw a {card}, increasing your score to {score}.")
+    return ace_eleven
+
+
+def round_results(player_hand): #summarizes the game, add dealer later
+    if sum(player_hand) > 21:
+        print(f"With a score of {sum(player_hand)}, you lose... Better luck next time!")
+    else:
+        print(f"With a score of {sum(player_hand)}, you win! Come play again soon!")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 def main():
+    deck = []
+    player_hand = []
     print("Welcome to Blackjack!")
     user_input = "playing"
+    
     while user_input == "playing": #user playing game
         user_input = input("Do you want to start a new game? (yes/no): ").lower()
-        if user_input == "yes":
-            # Start a new game
+        if user_input == "yes": # Start a new game
             print("Starting a new game...")
-            # Add game logic here
+            reset_game(deck, player_hand)
         elif user_input == "no":
             print("Thank you for playing! Goodbye.")
             user_input = "exit"  # Exit the loop
