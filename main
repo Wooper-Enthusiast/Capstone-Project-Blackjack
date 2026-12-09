@@ -2,15 +2,9 @@ import random
 
 
 
-def reset_game(deck, player_hand): #resets lists for each game (will include the dealer later, also
+def reset_game(card_values, player_hand): #resets lists for each game (will include the dealer later, also
     #I don't know fully what you mean for the other dictionary so feel free to add that here if needed)
-    for i in range(2, 12): #resets card deck
-        if i == 10:
-            for j in range(16):
-                deck.append(i)
-        else:
-            for j in range(4):
-                deck.append(i)
+    deck = {'2': 4, '3': 4, '4': 4, '5': 4, '6': 4, '7': 4, '8': 4, '9': 4, '10': 4, 'J': 4, 'Q': 4, 'K': 4, 'A': 4} #rrsets deck
 
     player_hand = [] #resets player hand
 
@@ -21,12 +15,12 @@ def reset_game(deck, player_hand): #resets lists for each game (will include the
 
 
 
-def hit_card(deck, player_hand, ace_eleven): # The function for drawing a new card, while some functions check score, total score eveluation is not included here
+def hit_card(card_values, player_hand, ace_eleven): # The function for drawing a new card, while some functions check score, total score eveluation is not included here
     ace_swap = False
     i = 0
-    draw = random.randint(0, (len(deck) - 1)) #picks a random index to pick an unavailable card
-    del deck[draw]
-    card = deck[draw] 
+    draw = random.randint(0, (len(card_values) - 1)) #picks a random index to pick an unavailable card
+    del card_values[draw]
+    card = card_values[draw] 
     if card == 11: #adjusts 11 valued ace count
         ace_eleven += 1
     player_hand.append(card)
@@ -81,7 +75,7 @@ def round_results(player_hand): #summarizes the game, add dealer later
 
 
 def main():
-    deck = []
+    card_values = [2,3,4,5,6,7,8,9,10,11]
     player_hand = []
     print("Welcome to Blackjack!")
     user_input = "playing"
@@ -90,7 +84,7 @@ def main():
         user_input = input("Do you want to start a new game? (yes/no): ").lower()
         if user_input == "yes": # Start a new game
             print("Starting a new game...")
-            reset_game(deck, player_hand)
+            reset_game(card_values, player_hand)
         elif user_input == "no":
             print("Thank you for playing! Goodbye.")
             user_input = "exit"  # Exit the loop
