@@ -155,12 +155,13 @@ def main():
     cards_in_play = {"Player": {}, "Dealer": {}} #dictionary contains dictionarys of the player's cards and the dealers
     cards_play_values = {"Player": [], "Dealer": []} #same as cards_in_play but for the card values in lists
     ace_eleven ={"Player": 0, "Dealer": 0} #tracks how many aces can be coverted to 1
+    user_money = 500 #Starting money for user
     
 
     print("Welcome to Blackjack!")
-    user_input = "playing"
-    
-    while user_input != "exit": #user playing game
+    user_state = "playing"
+    print(f"You have ${user_money} left")
+    while user_state != "exit": #user playing game
         user_input = input("Do you want to start a new game? (yes/no): ").lower()
         if user_input == "yes": # Start a new game
             print("Starting a new game...")
@@ -172,30 +173,43 @@ def main():
             ace_eleven = {"Player": 0, "Dealer": 0} #resets convertable aces
             state = "hello :D" #state to keep allowing hits until bust or stand
 
-            draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
-            print(f"The dealer's score is a flipped card plus {(cards_play_values["Dealer"][1])}.")
-            if sum(cards_play_values["Player"]) == 21:
-                state = "stand"
-            while state != "stand":
-                print(f"Your score is {sum(cards_play_values["Player"])}.")
-                state = input("would you like to Hit or Stand? ").lower()
-                if state == "hit":
-                    hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
-                    if sum(cards_play_values["Player"]) >= 21:
+            if user_money >= 100:
+                bet = input("How much money do you want to bet (Minimum bet is $100)")
+                while bet < 100 or bet > user_money:
+                    if bet < 100:
+                        bet = input("Your bet does not meet the minimum of $100, please enter more: ")
+                    else:
+                        bet = input(f"You have bet more than you have, you can bet a max of {user_money}")
+                
+                            draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
+                print(f"The dealer's score is a flipped card plus {(cards_play_values["Dealer"][1])}.")
+                if sum(cards_play_values["Player"]) == 21:
+                    state = "stand"
+                while state != "stand":
+                    print(f"Your score is {sum(cards_play_values["Player"])}.")
+                    state = input("would you like to Hit or Stand? ").lower()
+                    if state == "hit":
+                        hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
+                        if sum(cards_play_values["Player"]) >= 21:
+                            state = "stand"
+                    elif state == "stand":
                         state = "stand"
-                elif state == "stand":
-                    state = "stand"
-                else:
-                    print("invalid input, try again")
-                    state = "hit"
-            state = "dealer"
-            while state != "stand":
-                if sum(cards_play_values["Dealer"]) <= 16:
-                    hit_dealer(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
-                    state = "hit"
-                elif sum(cards_play_values["Dealer"]) >= 17:
-                    state = "stand"
-            round_results(cards_play_values)
+                    else:
+                        print("invalid input, try again")
+                        state = "hit"
+                state = "dealer"
+                while state != "stand":
+                    if sum(cards_play_values["Dealer"]) <= 16:
+                        hit_dealer(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
+                        state = "hit"
+                    elif sum(cards_play_values["Dealer"]) >= 17:
+                        state = "stand"
+                round_results(cards_play_values)
+              
+            else:
+                print("You do not have enough money to meet minimum bet, you will now be kicked out")
+                user_state = "exit"
+
         elif user_input == "no":
             print("Thank you for playing! Goodbye.")
             user_input = "exit"  # Exit the loop
