@@ -140,7 +140,6 @@ def main():
                         
             #insert dealer stuff here
             round_results(cards_play_values)
-
         elif user_input == "no":
             print("Thank you for playing! Goodbye.")
             user_input = "exit"  # Exit the loop
