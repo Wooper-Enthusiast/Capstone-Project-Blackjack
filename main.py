@@ -123,31 +123,31 @@ def round_results(cards_play_values, bet): #summarizes the game
     if sum(cards_play_values["Player"]) > 21 and sum(cards_play_values["Dealer"]) > 21: #both bust
         print(f"Both participants bust! It's a draw!")
         print()
-        bet *= 1
+        bet *= 0
     elif sum(cards_play_values["Player"]) > 21: #you bust
         print(f"You busted with a score of {sum(cards_play_values["Player"])}")
         print()
-        bet *= 0
+        bet *= -1
     elif sum(cards_play_values["Player"]) == 21 and len(cards_play_values["Player"]) == 2: #natural blackjack
         print("With with a score of 21, you win with a natural blackjack!")
         print()
-        bet = round(bet * 2.5)
+        bet = round(bet * 1.5)
     elif sum(cards_play_values["Player"]) <= 21 and sum(cards_play_values["Dealer"]) > 21: #dealer busts
         print(f"The dealer busts with {sum(cards_play_values["Dealer"])}, you win with a score of {sum(cards_play_values["Player"])}!")
         print()
-        bet *= 2
+        bet *= 1
     elif sum(cards_play_values["Player"]) <= 21 and sum(cards_play_values["Dealer"]) <= 21 and sum(cards_play_values["Dealer"]) > sum(cards_play_values["Player"]): #dealer has higher score
         print(f"The dealer has a score of {sum(cards_play_values["Dealer"])}, you lose with a score of {sum(cards_play_values["Player"])}...")
         print()
-        bet *= 0
+        bet *= -1
     elif sum(cards_play_values["Player"]) <= 21 and sum(cards_play_values["Dealer"]) <= 21 and sum(cards_play_values["Dealer"]) < sum(cards_play_values["Player"]): #plyer has higher score
         print(f"The dealer has a score of {sum(cards_play_values["Dealer"])}, you win with a score of {sum(cards_play_values["Player"])}!")
         print()
-        bet *= 2
+        bet *= 1
     elif sum(cards_play_values["Player"]) == sum(cards_play_values["Dealer"]): #draw
         print(f"With scores of {sum(cards_play_values["Player"])}, it's a draw.")
         print()
-        bet *= 1
+        bet *= 0
     return bet
     
 
@@ -203,8 +203,6 @@ def main():
 
                     else: #if the user tries to money they don't have
                         bet = int(input(f"You have bet more than you have, you can bet a max of {user_money}: "))
-
-                user_money -= bet # subtracts money user is putting up
                 print()
 
                 draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven) #draws cards
@@ -246,6 +244,11 @@ def main():
 
                 bet = round_results(cards_play_values, bet) #gets bet based on output of game
                 user_money += bet #new user total
+                with open("user_stats.txt", "w+") as file:
+                    file.seek(0)
+                    winnings = int(file.read())
+                    winnings += bet
+                    file.write(str(winnings))
 
                 
 
