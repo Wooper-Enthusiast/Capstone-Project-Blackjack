@@ -9,7 +9,7 @@ Main Menu
         leave:   
             expected output: game end   
             output: game doesn't end, loops back to menu   
-                removed extra = from state change: outputs correct
+                removed extra = from state change: outputs correct  
     invalid input:   
         tested: swaws   
             expected output: invalid print and loop,   
@@ -19,7 +19,7 @@ Main Menu
 Betting money  
     How much would you like to bet?  
         valid amount:  
-            expected output: bet money and go to hit loop 
+            expected output: bet money and go to hit loop  
             output: as expected  
         under $100:  
             expected output: "you must bet more than $100"  
