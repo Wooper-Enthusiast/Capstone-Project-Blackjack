@@ -119,56 +119,37 @@ def hit_dealer(deck, card_values, cards_in_play, cards_play_values, ace_eleven):
     print()
 
 
-def round_results(cards_play_values): #summarizes the game
+def round_results(cards_play_values, bet): #summarizes the game
     if sum(cards_play_values["Player"]) > 21 and sum(cards_play_values["Dealer"]) > 21: #both bust
         print(f"Both participants bust! It's a draw!")
         print()
-        #return bet AKA 1x win
+        bet *= 1
     elif sum(cards_play_values["Player"]) > 21: #you bust
         print(f"You busted with a score of {sum(cards_play_values["Player"])}")
         print()
-        #0x return
+        bet *= 0
     elif sum(cards_play_values["Player"]) == 21 and len(cards_play_values["Player"]) == 2: #natural blackjack
         print("With with a score of 21, you win with a natural blackjack!")
         print()
-        #2.5x win
+        bet = round(bet * 2.5)
     elif sum(cards_play_values["Player"]) <= 21 and sum(cards_play_values["Dealer"]) > 21: #dealer busts
         print(f"The dealer busts with {sum(cards_play_values["Dealer"])}, you win with a score of {sum(cards_play_values["Player"])}!")
         print()
-        #2x win
+        bet *= 2
     elif sum(cards_play_values["Player"]) <= 21 and sum(cards_play_values["Dealer"]) <= 21 and sum(cards_play_values["Dealer"]) > sum(cards_play_values["Player"]): #dealer has higher score
         print(f"The dealer has a score of {sum(cards_play_values["Dealer"])}, you lose with a score of {sum(cards_play_values["Player"])}...")
         print()
-        #0x
+        bet *= 0
     elif sum(cards_play_values["Player"]) <= 21 and sum(cards_play_values["Dealer"]) <= 21 and sum(cards_play_values["Dealer"]) < sum(cards_play_values["Player"]): #plyer has higher score
         print(f"The dealer has a score of {sum(cards_play_values["Dealer"])}, you win with a score of {sum(cards_play_values["Player"])}!")
         print()
-        #2x
+        bet *= 2
     elif sum(cards_play_values["Player"]) == sum(cards_play_values["Dealer"]): #draw
         print(f"With scores of {sum(cards_play_values["Player"])}, it's a draw.")
         print()
-        #1x
-    
-
-
-
-
-def deal_money(game_ending, bet):
-    if game_ending == "natural blackjack":
-        bet = round(bet * 2.5)
-
-    elif game_ending == "win":
-        bet *= 2
-
-    elif game_ending == "loss":
-        bet *= 0
-
-    else:
         bet *= 1
-
     return bet
-
-
+    
 
 def main():
     deck = {'2': 4, '3': 4, '4': 4, '5': 4, '6': 4, '7': 4, '8': 4, '9': 4, '10': 4, 'Jack': 4, 'Queen': 4, 'King': 4, 'Ace': 4} #non numbers are the full name for message printing purposes
@@ -209,9 +190,7 @@ def main():
             state = "hello :D" #state to keep allowing hits until bust or stand
 
             if user_money >= 100:
-
                 bet = int(input("How much money do you want to bet (Minimum bet is $100): "))
-
                 while bet < 100 or bet > user_money:
                     if bet < 100:
                         bet = int(input("Your bet does not meet the minimum of $100, please enter more: "))
@@ -220,7 +199,6 @@ def main():
                         bet = int(input(f"You have bet more than you have, you can bet a max of {user_money}: "))
 
                 user_money -= bet # subtracts money user is putting up
-
                 print()
 
                 draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
@@ -239,19 +217,15 @@ def main():
                         state = "stand"
                         print()
                     else:
-
                         state = input("would you like to Hit or Stand? ").lower()
                         if state == "hit":
                             hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
                         elif state == "stand":
                             state = "stand"
-                        else:
-                            
-
-
-                        print("invalid input, try again")
-                        print()
-                        state = "hit"
+                        else:                        
+                            print("invalid input, try again")
+                            print()
+                            state = "hit"
                 state = "dealer"
                 while state != "stand":
                     if sum(cards_play_values["Dealer"]) <= 16:
@@ -259,11 +233,7 @@ def main():
                         state = "hit"
                     elif sum(cards_play_values["Dealer"]) >= 17:
                         state = "stand"
-                round_results(cards_play_values)
-                
-                game_ending = round_results(cards_play_values)
-
-                bet = deal_money(game_ending, bet)
+                bet = round_results(cards_play_values, bet)
                 user_money += bet
 
                 with open("user_stats.txt", "w+") as file:
