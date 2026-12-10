@@ -22,8 +22,8 @@ def draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven):#
             dealer_card = list(deck.keys())[random_num]
         cards_in_play["Dealer"][f"{len(cards_in_play["Dealer"]) + 1}"] = dealer_card # adds dealer card to the cards dictionary
         if card == "Ace":
-            ace_eleven["Player"] += 1
-        cards_play_values["Player"].append(card_values[card]) #adds the card value to the list of values for score calculations
+            ace_eleven["Dealer"] += 1
+        cards_play_values["Dealer"].append(card_values[card]) #adds the card value to the list of values for score calculations
         deck[dealer_card] -= 1 #decrease the count of card
 
     score = sum(cards_play_values["Player"])
@@ -47,7 +47,7 @@ def draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven):#
                     i += 1
 
     print(f"Player's cards: {cards_in_play["Player"]['1']}, {cards_in_play["Player"]['2']}")
-    print(f"Dealer's card: one unknown card and {cards_in_play["Dealer"]['2']}")
+    print(f"Dealer's cards: one unknown card and {cards_in_play["Dealer"]['2']}")
 
 
 
@@ -109,7 +109,7 @@ def main():
     cards_in_play = {"Player": {}, "Dealer": {}} #dictionary contains dictionarys of the player's cards and the dealers
     cards_play_values = {"Player": [], "Dealer": []} #same as cards_in_play but for the card values in lists
     ace_eleven ={"Player": 0, "Dealer": 0} #tracks how many aces can be coverted to 1
-    state = "hello :D" #state to keep allowing hits until bust or stand
+    
 
     print("Welcome to Blackjack!")
     user_input = "playing"
@@ -124,17 +124,20 @@ def main():
             cards_play_values["Dealer"] = [] #resets dealer card values
             cards_in_play["Dealer"] = {} #resets the set of dealer card names
             ace_eleven = {"Player": 0, "Dealer": 0} #resets convertable aces
+            state = "hello :D" #state to keep allowing hits until bust or stand
 
             draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
+            print(f"The dealer's score is a flipped card plus {(cards_play_values["Dealer"][1])}.")
             while state != "stand":
-                print(f"Your score is {sum(cards_play_values["Player"])}, the dealer's is {(cards_play_values["Dealer"][1])} plus a flipped card")
+                print(f"Your score is {sum(cards_play_values["Player"])}.")
                 if sum(cards_play_values["Player"]) > 21:
                     state = "stand"
                 else:
                     state = input("would you like to Hit or Stand? ").lower()
                     if state == "hit":
                         hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
-                    else: state = "stand"
+                    elif: state == "stand":
+                        
             #insert dealer stuff here
             round_results(cards_play_values)
 
