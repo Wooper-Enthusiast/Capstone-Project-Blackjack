@@ -244,10 +244,11 @@ def main():
 
                 bet = round_results(cards_play_values, bet) #gets bet based on output of game
                 user_money += bet #new user total
-                with open("user_stats.txt", "w+") as file:
+                with open("user_stats.txt", "r+") as file:
                     file.seek(0)
                     winnings = int(file.read())
                     winnings += bet
+                    file.seek(0)
                     file.write(str(winnings))
 
                 
@@ -255,17 +256,16 @@ def main():
             else:
                 print("You do not have enough money to meet the minimum bet, you will now be kicked out")
                 print()
-                user_state = "exit"
+                menu = "l"
 
         elif menu == "r":#user wants to see their record
-            with open("user_stats.txt", "w+") as file:
+            with open("user_stats.txt", "r+") as file:
                 file.seek(0)
-                file.write(str(user_money - 500))#writes the users winnings or losings based on how much money they have
-                file.seek(0)
-                if (user_money - 500) < 0:# if negative
-                    print(f"Your total losses: {file.read()}")
+                winnings = int(file.read())
+                if winnings < 0: # if negative
+                    print(f"Your total losses: {winnings}")
                 else:#positive or 0
-                    print(f"Your total winnings: {file.read()}")
+                    print(f"Your total winnings: {winnings}")
             print()
 
         elif menu == "l":#user chooses to leave
