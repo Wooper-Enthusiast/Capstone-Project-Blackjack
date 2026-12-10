@@ -85,6 +85,34 @@ def hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven): #
 
 
 
+
+def hit_dealer(deck, card_values, cards_in_play, cards_play_values, ace_eleven): # The function for drawing a new card, while some functions check score, total score eveluation is not included here
+    ace_swap = False
+    i = 0
+    draw = random.randint(0, (len(deck) - 1)) #picks a random index to pick a stored card
+    card = list(deck.keys())[draw] 
+    while deck[card] <= 0:
+        draw = random.randint(0, (len(deck) - 1)) #picks a random index to pick a stored card
+        card = list(deck.keys())[draw]
+    deck[card] -= 1
+    if card == "Ace": #adjusts 11 valued ace count
+        ace_eleven["Dealer"] += 1
+    cards_play_values["Dealer"].append(card_values[card])
+    cards_in_play["Dealer"][f"{len(cards_in_play["Dealer"]) + 1}"] = card
+    score = sum(cards_play_values["Dealer"])
+
+    if score > 21 and ace_eleven["Dealer"] > 0: #makes an 11 valued ace 1 if the score is over 21
+        while ace_swap != True: #checks list until it finds an ace to convert
+            if cards_play_values["Dealer"][i] == 11:
+                cards_play_values["Dealer"][i] = 1
+                ace_eleven["Dealer"] -= 1
+                ace_swap = True
+            else:
+                i += 1
+
+    print(f"The dealer drew a {card}, their score is now {sum(cards_play_values["Dealer"])}")
+
+
 def round_results(cards_play_values): #summarizes the game, add dealer later
     if sum(cards_play_values["Player"]) > 21:
         print(f"With a score of {sum(cards_play_values["Player"])}, you lose... Better luck next time!")
@@ -136,8 +164,12 @@ def main():
                     state = input("would you like to Hit or Stand? ").lower()
                     if state == "hit":
                         hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
-                    elif: state == "stand":
-                        
+                    elif state == "stand":
+                        state = "stand"
+                    else:
+                        print("invalid input, try again")
+                        state = "hit"
+
             #insert dealer stuff here
             round_results(cards_play_values)
         elif user_input == "no":
