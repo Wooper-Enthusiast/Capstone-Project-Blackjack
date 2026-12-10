@@ -148,6 +148,11 @@ def main():
                         state = input("would you like to Hit or Stand? ").lower()
                         if state == "hit":
                             hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
+                        elif state == "stand":
+                            state = "stand"
+                        else:
+                            print("Invalid input, try again")
+                            state = "hit"
                         
 
 
