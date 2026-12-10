@@ -159,26 +159,31 @@ def main():
     ace_eleven ={"Player": 0, "Dealer": 0} #tracks how many aces can be coverted to 1
     user_money = 500 #Starting money for user
 
-    try:
-        with open("user_stats.txt", "r") as file:
-            print(file.readlines())
-
-    except FileNotFoundError:
-        with open("user_stats.txt", "w+") as file:
-            file.write(f"Total winnings: 0")
-            file.seek(0)
-            print(file.readlines())
-        
-    
     print("Welcome to Blackjack!")
     print()
-    user_state = "playing"
-    print(f"You have ${user_money} left")
+
+    
+    try:
+        with open("user_stats.txt", "r") as file:
+            file.seek(0)
+            print(f"Your total winnings: {(file.read())}")
+    
+    except FileNotFoundError:
+       with open("user_stats.txt", "w+") as file:
+            file.write("0")
+            file.seek(0)
+            print(f"Your total winnings: {(file.read())}")
+
+
+    menu = ""
     print()
-    while user_state != "exit": #user playing game
+
+    while menu != "l": #user playing game
         print(f"You have ${user_money}")
-        user_input = input("Do you want to start a new game? (yes/no): ").lower()
-        if user_input == "yes": # Start a new game
+
+        menu = input("Do you want to play (p), see records (r), or leave(l): ").lower()
+
+        if menu == "p": # Start a new game
             print("Starting a new game...")
             print()
             deck = {'2': 4, '3': 4, '4': 4, '5': 4, '6': 4, '7': 4, '8': 4, '9': 4, '10': 4, 'Jack': 4, 'Queen': 4, 'King': 4, 'Ace': 4} #resets deck
@@ -236,22 +241,27 @@ def main():
                 bet = round_results(cards_play_values, bet)
                 user_money += bet
 
-                with open("user_stats.txt", "w+") as file:
-                    file.seek(0)
-                    file.write(f"Your total winnings: {user_money - 500}")
-                    file.seek(0)
-                    print(file.readlines())
+                
 
             else:
-                print("You do not have enough money to meet minimum bet, you will now be kicked out")
+                print("You do not have enough money to meet the minimum bet, you will now be kicked out")
                 print()
                 user_state = "exit"
 
-        elif user_input == "no":
-            print("Thank you for playing! Goodbye.")
-            user_state = "exit"  # Exit the loop
-        else:
-            print("Invalid input, please try again.")
+        elif menu == "r":
+            with open("user_stats.txt", "w+") as file:
+                file.seek(0)
+                file.write(str(user_money - 500))
+                file.seek(0)
+                if (user_money - 500) < 0:
+                    print(f"Your total losses: {file.read()}")
+                else:
+                    print(f"Your total winnings: {file.read()}")
             print()
 
+        elif menu == "l":
+            print("Thank you for playing! Goodbye!")
+
+        else:
+            print("Invalid Input")
 main()
