@@ -163,12 +163,12 @@ def main():
     print()
 
     
-    try:
+    try: #tries to display text at start of game
         with open("user_stats.txt", "r") as file:
             file.seek(0)
             print(f"Your total winnings: {(file.read())}")
     
-    except FileNotFoundError:
+    except FileNotFoundError: #if file not there, makes a file with 0 winnings
        with open("user_stats.txt", "w+") as file:
             file.write("0")
             file.seek(0)
@@ -181,7 +181,7 @@ def main():
     while menu != "l": #user playing game
         print(f"You have ${user_money}")
 
-        menu = input("Do you want to play (p), see records (r), or leave(l): ").lower()
+        menu = input("Do you want to play (p), see records (r), or leave(l): ").lower() #modes of program
 
         if menu == "p": # Start a new game
             print("Starting a new game...")
@@ -194,35 +194,39 @@ def main():
             ace_eleven = {"Player": 0, "Dealer": 0} #resets convertable aces
             state = "hello :D" #state to keep allowing hits until bust or stand
 
-            if user_money >= 100:
-                bet = int(input("How much money do you want to bet (Minimum bet is $100): "))
+            if user_money >= 100: #money meets minimum bet
+                bet = int(input("How much money do you want to bet (Minimum bet is $100): ")) #asks for be
                 while bet < 100 or bet > user_money:
-                    if bet < 100:
-                        bet = int(input("Your bet does not meet the minimum of $100, please enter more: "))
-                    else:
 
+                    if bet < 100: #enforces minimum bet 
+                        bet = int(input("Your bet does not meet the minimum of $100, please enter more: "))
+
+                    else: #if the user tries to money they don't have
                         bet = int(input(f"You have bet more than you have, you can bet a max of {user_money}: "))
 
                 user_money -= bet # subtracts money user is putting up
                 print()
 
-                draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
-                print(f"The dealer's score is a flipped card plus {(cards_play_values["Dealer"][1])}.")
+                draw_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven) #draws cards
+                print(f"The dealer's score is a flipped card plus {(cards_play_values["Dealer"][1])}.") #shows dealers card
                 print()
+
                 if sum(cards_play_values["Player"]) == 21:
                     state = "stand"
-                while state != "stand":
-                    print(f"Your score is {sum(cards_play_values["Player"])}.")
+
+                while state != "stand":# loops until player stands
+                    print(f"Your score is {sum(cards_play_values["Player"])}.") #shows score
                     state = input("would you like to Hit or Stand? ").lower()
-                    if state == "hit":
-                        hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
+
+                    if state == "hit": #user hits
+                        hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven) #gets hit card
                         if sum(cards_play_values["Player"]) >= 21:
                             state = "stand"
                     elif state == "stand":
                         state = "stand"
                         print()
                     else:
-                        state = input("would you like to Hit or Stand? ").lower()
+                        state = input("would you like to Hit or Stand? ").lower() #if user enters wrong input
                         if state == "hit":
                             hit_card(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
                         elif state == "stand":
@@ -232,14 +236,16 @@ def main():
                             print()
                             state = "hit"
                 state = "dealer"
-                while state != "stand":
+
+                while state != "stand": #
                     if sum(cards_play_values["Dealer"]) <= 16:
                         hit_dealer(deck, card_values, cards_in_play, cards_play_values, ace_eleven)
                         state = "hit"
                     elif sum(cards_play_values["Dealer"]) >= 17:
                         state = "stand"
-                bet = round_results(cards_play_values, bet)
-                user_money += bet
+
+                bet = round_results(cards_play_values, bet) #gets bet based on output of game
+                user_money += bet #new user total
 
                 
 
@@ -248,18 +254,18 @@ def main():
                 print()
                 user_state = "exit"
 
-        elif menu == "r":
+        elif menu == "r":#user wants to see their record
             with open("user_stats.txt", "w+") as file:
                 file.seek(0)
-                file.write(str(user_money - 500))
+                file.write(str(user_money - 500))#writes the users winnings or losings based on how much money they have
                 file.seek(0)
-                if (user_money - 500) < 0:
+                if (user_money - 500) < 0:# if negative
                     print(f"Your total losses: {file.read()}")
-                else:
+                else:#positive or 0
                     print(f"Your total winnings: {file.read()}")
             print()
 
-        elif menu == "l":
+        elif menu == "l":#user chooses to leave
             print("Thank you for playing! Goodbye!")
 
         else:
