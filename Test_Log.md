@@ -5,7 +5,8 @@ Main Menu
             output: game start.    
         records:  
             expected output: file read and print total winnings  
-            output: as expected   
+            output: record file not tracked properly   
+                fixed formatting and changed file mode: runs as intended  
         leave:   
             expected output: game end   
             output: game doesn't end, loops back to menu   
